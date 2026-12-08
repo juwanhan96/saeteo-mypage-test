@@ -1,0 +1,81 @@
+# ===== 비밀값 / 인증 정보 (절대 커밋 금지) =====
+# 환경변수 파일 (값 없는 .env.example 만 커밋 허용)
+.env
+.env.*
+!.env.example
+!.env.sample
+*.env
+
+# 키·인증서·자격증명
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+service-account*.json
+secrets/
+.secrets/
+*.secret
+*.secrets
+
+# 프레임워크별 로컬/비밀 설정
+application-local.yml
+application-local.yaml
+application-local.properties
+application-secret*.yml
+application-secret*.properties
+.firebase/
+.vercel
+.supabase/
+
+# Cloudflare Workers / wrangler (스택 확정 후 보강: 로컬 비밀값·로컬 D1 상태)
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.wrangler/
+
+# ===== IDE (IntelliJ / VS Code) =====
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# ===== 빌드 산출물 / 의존성 =====
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.gradle/
+target/
+*.class
+*.jar
+*.war
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ===== 로그 / 임시 / OS =====
+*.log
+logs/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tmp
+coverage/
+
+# Local development launcher and logs
+/.saeteo-dev/
+/memo

@@ -1,0 +1,8 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "editor.formatOnSave": false,
+  "files.eol": "\n",
+  "files.exclude": { "**/.wrangler": true },
+  "search.exclude": { "**/node_modules": true, "**/.wrangler": true }
+}

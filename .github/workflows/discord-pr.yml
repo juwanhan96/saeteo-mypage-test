@@ -1,0 +1,46 @@
+name: Discord PR and issue notifications
+
+on:
+  pull_request_target:
+    types: [opened, ready_for_review, closed]
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      ${{
+        github.event_name == 'issues' ||
+        (github.event.action == 'closed' && github.event.pull_request.merged == true) ||
+        (github.event.action != 'closed' && github.event.pull_request.draft == false)
+      }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord notification
+        env:
+          DISCORD_PR_WEBHOOK_URL: ${{ secrets[github.event_name == 'issues' && 'DISCORD_ISSUE_WEBHOOK_URL' || 'DISCORD_PR_WEBHOOK_URL'] }}
+        run: |
+          jq '
+            (.issue // .pull_request) as $item |
+            (if .issue then "새 이슈" elif .action == "closed" then "PR 머지 완료" else "새 PR" end) as $label |
+            {
+              content: "@everyone",
+              allowed_mentions: {parse: ["everyone"]},
+              embeds: [{
+                title: "📬 \($label) #\($item.number) · \(.repository.full_name)",
+                description: (
+                "\($item.title)\n작성자: \($item.user.login)"
+                + (if .pull_request.merged == true
+                then "\n`\($item.base.ref) <- \($item.head.ref)`"
+                else ""
+                end)
+                ),
+                url: $item.html_url
+              }]
+            }
+          ' "$GITHUB_EVENT_PATH" |
+            curl --fail --silent --show-error --max-time 20 --output /dev/null \
+              --header 'Content-Type: application/json' \
+              --data-binary @- "${DISCORD_PR_WEBHOOK_URL}?wait=true"

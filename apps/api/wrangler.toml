@@ -1,0 +1,20 @@
+# 로컬 개발 전용 설정. 원격 Cloudflare 계정에는 연결하지 않는다(배포·원격 마이그레이션은 팀 확인 후).
+name = "saeteo-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+# 쉼표로 구분한 허용 Origin(웹 프론트 개발 서버). 비밀값이 아니다.
+ALLOWED_ORIGINS = "http://localhost:5173"
+
+[[ratelimits]]
+name = "CONTACT_RATE_LIMIT"
+namespace_id = "1017"
+simple = { limit = 5, period = 60 }
+
+[[d1_databases]]
+binding = "DB"
+database_name = "saeteo"
+# 로컬(--local) 전용 자리표시 값. 원격 D1을 만들면 팀이 실제 ID로 교체한다(저장소에 커밋할지는 팀 결정).
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "../../db/migrations"

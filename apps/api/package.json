@@ -1,0 +1,20 @@
+{
+  "name": "@saeteo/api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "db:migrate:local": "wrangler d1 migrations apply saeteo --local",
+    "db:seed:sample:local": "wrangler d1 execute saeteo --local --file=../../db/seeds/sample_rules.sql",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@saeteo/shared": "*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "wrangler": "^4.170.0"
+  }
+}
